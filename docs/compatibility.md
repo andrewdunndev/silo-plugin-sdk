@@ -324,6 +324,10 @@ filling it with another language's text. Empty means the provider has none or
 the plugin predates the field. Hosts that predate it ignore it, and a host may
 keep only the languages it needs.
 
+`LibraryTitleFacts.episode_metadata_incomplete`, an addition after v0.44.0, is a
+plain `bool`. `false` means that the host has no doubt about a series' episode
+list, or that it predates the field, never that the list is complete.
+
 The marker fields added in v0.30.0 are plain scalars, so they have no
 presence. A host that predates them sends an empty `file_hash`, a `file_size`
 of 0, `accepts_absent` false, and submissions without `source`, `algorithm`,

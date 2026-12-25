@@ -511,6 +511,13 @@ message LibraryTitleFacts {
   // says nothing about it and no library_changed comes. Decide by your own
   // service when the request is done.
   bool untracked = 5;
+  // The host cannot vouch for the episode list: a season that has started has
+  // no episodes, or an episode with a file, a special included, still lacks
+  // details. Nothing need be missing, and it can stay true for good. Treat it
+  // as a reason to look again, not as proof of a gap. No library_changed comes
+  // when only this changes. False for a series that is not present, and from a
+  // host that predates the field.
+  bool episode_metadata_incomplete = 6;
 }
 
 message LibrarySeasonFacts {

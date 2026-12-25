@@ -3178,9 +3178,16 @@ type LibraryTitleFacts struct {
 	// The host does not look for this media type in its libraries, so present
 	// says nothing about it and no library_changed comes. Decide by your own
 	// service when the request is done.
-	Untracked     bool `protobuf:"varint,5,opt,name=untracked,proto3" json:"untracked,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Untracked bool `protobuf:"varint,5,opt,name=untracked,proto3" json:"untracked,omitempty"`
+	// The host cannot vouch for the episode list: a season that has started has
+	// no episodes, or an episode with a file, a special included, still lacks
+	// details. Nothing need be missing, and it can stay true for good. Treat it
+	// as a reason to look again, not as proof of a gap. No library_changed comes
+	// when only this changes. False for a series that is not present, and from a
+	// host that predates the field.
+	EpisodeMetadataIncomplete bool `protobuf:"varint,6,opt,name=episode_metadata_incomplete,json=episodeMetadataIncomplete,proto3" json:"episode_metadata_incomplete,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *LibraryTitleFacts) Reset() {
@@ -3244,6 +3251,13 @@ func (x *LibraryTitleFacts) GetSettling() bool {
 func (x *LibraryTitleFacts) GetUntracked() bool {
 	if x != nil {
 		return x.Untracked
+	}
+	return false
+}
+
+func (x *LibraryTitleFacts) GetEpisodeMetadataIncomplete() bool {
+	if x != nil {
+		return x.EpisodeMetadataIncomplete
 	}
 	return false
 }
@@ -4116,13 +4130,14 @@ const file_silo_plugin_v1_request_system_proto_rawDesc = "" +
 	"\n" +
 	"profile_id\x18\x03 \x01(\tR\tprofileId\"T\n" +
 	"\x17GetLibraryFactsResponse\x129\n" +
-	"\x06titles\x18\x01 \x03(\v2!.silo.plugin.v1.LibraryTitleFactsR\x06titles\"\xdd\x01\n" +
+	"\x06titles\x18\x01 \x03(\v2!.silo.plugin.v1.LibraryTitleFactsR\x06titles\"\x9d\x02\n" +
 	"\x11LibraryTitleFacts\x12\x18\n" +
 	"\apresent\x18\x01 \x01(\bR\apresent\x126\n" +
 	"\x05files\x18\x02 \x03(\v2 .silo.plugin.v1.LibraryFileFactsR\x05files\x12<\n" +
 	"\aseasons\x18\x03 \x03(\v2\".silo.plugin.v1.LibrarySeasonFactsR\aseasons\x12\x1a\n" +
 	"\bsettling\x18\x04 \x01(\bR\bsettling\x12\x1c\n" +
-	"\tuntracked\x18\x05 \x01(\bR\tuntracked\"m\n" +
+	"\tuntracked\x18\x05 \x01(\bR\tuntracked\x12>\n" +
+	"\x1bepisode_metadata_incomplete\x18\x06 \x01(\bR\x19episodeMetadataIncomplete\"m\n" +
 	"\x12LibrarySeasonFacts\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x05R\x06number\x12?\n" +
 	"\bepisodes\x18\x02 \x03(\v2#.silo.plugin.v1.LibraryEpisodeFactsR\bepisodes\"\x80\x01\n" +

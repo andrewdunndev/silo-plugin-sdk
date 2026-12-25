@@ -142,6 +142,8 @@ Silo looks up movies and series itself. For every other type, it calls `FindTitl
 
 Silo finds `movie`, `series`, `audiobook`, and `ebook` titles in its libraries by external ID. For any other type, `LibraryFacts` sets `untracked`: `present` then says nothing, no `library_changed` comes, and the plugin decides by its own service when the request is done. A book's removal is reported only after Silo has seen the book in the library.
 
+`seasons` lists the episodes Silo knows of, with or without a file, and that list can have gaps. `episode_metadata_incomplete` (added after v0.44.0) is true when Silo cannot vouch for it: a season that has started has no episodes, or an episode with a file, a special included, still lacks details. Nothing need be missing, and it can stay true for good, for example because of a home-made special that the metadata provider does not know. Treat it as a reason to look again, not as proof of a gap: set `due_at`, since no `library_changed` comes when only this field changes, and do not hold a request open on it without limit. An older host leaves it false.
+
 ## Permissions
 
 Three permission keys are shared across request systems: `request`, `request.4k`, and `request.approve`. Their settings carry over if an administrator switches plugins. Plugin-specific keys must be 1 to 64 lowercase letters, digits, dots, dashes, or underscores, must not start with `request.`, and belong only to your plugin.
