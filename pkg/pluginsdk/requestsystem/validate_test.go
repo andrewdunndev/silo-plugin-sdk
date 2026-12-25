@@ -145,6 +145,10 @@ func TestValidateRecordWrite(t *testing.T) {
 		"client's label": {func(m w) {
 			record(m).Actions[0] = &v1.RequestAction{Id: "a", Kind: v1.RequestActionKind_REQUEST_ACTION_KIND_APPROVE}
 		}, ""},
+		"other, requester only": {func(m w) { record(m).Actions[0].RequesterOnly = true }, ""},
+		"approve, requester only": {func(m w) {
+			record(m).Actions[0] = &v1.RequestAction{Id: "a", Kind: v1.RequestActionKind_REQUEST_ACTION_KIND_APPROVE, RequesterOnly: true}
+		}, "for the requester alone"},
 		"no action kind":  {func(m w) { record(m).Actions[0].Kind = 0 }, "kind"},
 		"duplicate key":   {func(m w) { record(m).UniqueKeys = []string{"a", "a"} }, "unique key"},
 		"data at limit":   {func(m w) { record(m).Data = make([]byte, 64<<10) }, ""},

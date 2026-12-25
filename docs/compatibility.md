@@ -392,6 +392,13 @@ change. A plugin on a host without `RequestSystemHost` gets
 `runtimehost.ErrRequestSystemUnsupported`. The descriptor's `revision` may be
 newer than the validating SDK knows.
 
+`RequestAction.requester_only`, an addition after v0.44.0, is a plain `bool`:
+absent and `false` both keep the rule for `OTHER` actions as it was. A host that
+predates it drops the field when it stores the record and offers the action to
+approvers and the rest of the household too, so the plugin must check who acts.
+The action stays open to them after the host is updated until the plugin commits
+the record again.
+
 ### Watch-sync batch size
 
 `WatchSyncProviderDescriptor.max_batch_size` accepts 1 to 1000 from v0.27.0;

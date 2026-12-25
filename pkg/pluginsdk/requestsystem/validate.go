@@ -464,6 +464,9 @@ func validateActions(actions []*pluginv1.RequestAction) error {
 		if _, known := pluginv1.RequestActionKind_name[int32(kind)]; !known || kind == pluginv1.RequestActionKind_REQUEST_ACTION_KIND_UNSPECIFIED {
 			return fmt.Errorf("action %q: unknown or unspecified kind %d", id, kind)
 		}
+		if action.GetRequesterOnly() && kind != pluginv1.RequestActionKind_REQUEST_ACTION_KIND_OTHER {
+			return fmt.Errorf("action %q: only an action of kind OTHER can be for the requester alone", id)
+		}
 		if action.GetPermission() != "" {
 			if err := ValidatePermissionKey(action.GetPermission()); err != nil {
 				return fmt.Errorf("action %q: %w", id, err)

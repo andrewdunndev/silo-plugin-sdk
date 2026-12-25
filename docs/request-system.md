@@ -154,6 +154,8 @@ A declined or failed request frees its limit slot. A request withdrawn by the re
 
 List every permission a record requires in `permissions`, and set `permission` on gated form options and actions. The host always applies `request` automatically. Because the host cannot inspect what you order from an external service, any record that can fetch 4K must include `request.4k`; omitting it bypasses the administrator's rules. Every `OTHER` action must name a permission.
 
+The host offers an `OTHER` action to everyone who holds its permission and may manage the request: the requester, the other profiles of the account, and approvers. Set `requester_only` on one that is for the requester alone, such as confirming that a delivered title is the right one: only the profile that made the request then sees it or can take it. The field was added after v0.44.0, and an older host ignores it, so also compare `viewer.account_id` and `viewer.profile_id` with the record's in `Act` and refuse anyone else. An older host also returns records without the field, so set it on every write instead of copying the actions you read.
+
 ## Several services and rules
 
 The contract does not limit how many services a plugin orders from or how it chooses one:

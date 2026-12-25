@@ -238,6 +238,11 @@ message RequestAction {
   string style = 5;
   string confirm_text = 6;
   bool needs_input = 7;
+  // Only for OTHER. The host shows the action to the profile that made the
+  // request and accepts it from nobody else, neither approvers nor the
+  // account's other profiles. A host that predates the field ignores it, so
+  // compare the viewer with the record's owner in Act as well.
+  bool requester_only = 8;
 }
 
 message RequestActionRequest {

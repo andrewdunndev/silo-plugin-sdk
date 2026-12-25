@@ -1279,9 +1279,14 @@ type RequestAction struct {
 	// Permission needed beside the rule for kind. Required for OTHER.
 	Permission string `protobuf:"bytes,4,opt,name=permission,proto3" json:"permission,omitempty"`
 	// "primary", "danger" or empty. Clients ignore a style they do not know.
-	Style         string `protobuf:"bytes,5,opt,name=style,proto3" json:"style,omitempty"`
-	ConfirmText   string `protobuf:"bytes,6,opt,name=confirm_text,json=confirmText,proto3" json:"confirm_text,omitempty"`
-	NeedsInput    bool   `protobuf:"varint,7,opt,name=needs_input,json=needsInput,proto3" json:"needs_input,omitempty"`
+	Style       string `protobuf:"bytes,5,opt,name=style,proto3" json:"style,omitempty"`
+	ConfirmText string `protobuf:"bytes,6,opt,name=confirm_text,json=confirmText,proto3" json:"confirm_text,omitempty"`
+	NeedsInput  bool   `protobuf:"varint,7,opt,name=needs_input,json=needsInput,proto3" json:"needs_input,omitempty"`
+	// Only for OTHER. The host shows the action to the profile that made the
+	// request and accepts it from nobody else, neither approvers nor the
+	// account's other profiles. A host that predates the field ignores it, so
+	// compare the viewer with the record's owner in Act as well.
+	RequesterOnly bool `protobuf:"varint,8,opt,name=requester_only,json=requesterOnly,proto3" json:"requester_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1361,6 +1366,13 @@ func (x *RequestAction) GetConfirmText() string {
 func (x *RequestAction) GetNeedsInput() bool {
 	if x != nil {
 		return x.NeedsInput
+	}
+	return false
+}
+
+func (x *RequestAction) GetRequesterOnly() bool {
+	if x != nil {
+		return x.RequesterOnly
 	}
 	return false
 }
@@ -3961,7 +3973,7 @@ const file_silo_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x05title\x18\x01 \x01(\v2\x1c.silo.plugin.v1.RequestTitleR\x05title\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1b\n" +
 	"\timage_url\x18\x03 \x01(\tR\bimageUrl\x12%\n" +
-	"\x0econtent_rating\x18\x04 \x01(\tR\rcontentRating\"\xe6\x01\n" +
+	"\x0econtent_rating\x18\x04 \x01(\tR\rcontentRating\"\x8d\x02\n" +
 	"\rRequestAction\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\x04kind\x18\x02 \x01(\x0e2!.silo.plugin.v1.RequestActionKindR\x04kind\x12\x14\n" +
@@ -3972,7 +3984,8 @@ const file_silo_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x05style\x18\x05 \x01(\tR\x05style\x12!\n" +
 	"\fconfirm_text\x18\x06 \x01(\tR\vconfirmText\x12\x1f\n" +
 	"\vneeds_input\x18\a \x01(\bR\n" +
-	"needsInput\"\xb2\x05\n" +
+	"needsInput\x12%\n" +
+	"\x0erequester_only\x18\b \x01(\bR\rrequesterOnly\"\xb2\x05\n" +
 	"\x14RequestActionRequest\x12#\n" +
 	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x125\n" +
 	"\x06viewer\x18\x02 \x01(\v2\x1d.silo.plugin.v1.RequestViewerR\x06viewer\x12\x1b\n" +
